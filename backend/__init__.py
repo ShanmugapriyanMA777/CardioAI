@@ -1,0 +1,1 @@
+"""CardioAI FastAPI backend package."""

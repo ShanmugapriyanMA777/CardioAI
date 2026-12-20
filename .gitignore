@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Local Databases & Logs
+cardioai.db
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+
+# Raw & Processed Large Datasets (reproducible via src.data.download & src.data.prepare)
+data/raw/
+data/processed/
+
+# Ablation scratch checkpoints (keep main checkpoints/ ~9.7 MB and benchmark JSONs)
+experiments/ablation_ckpts/
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

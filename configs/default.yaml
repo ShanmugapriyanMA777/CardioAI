@@ -1,0 +1,140 @@
+project:
+  name: CardioAI
+  version: "1.0.0"
+  seed: 42
+  description: "Research-grade 10-second 12-lead ECG multi-label classification and intelligence platform"
+
+dataset:
+  name: "PTB-XL"
+  version: "1.0.3"
+  url: "https://physionet.org/files/ptb-xl/1.0.3/"
+  zip_url: "https://physionet.org/static/published-projects/ptb-xl/ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.3.zip"
+  raw_dir: "data/raw/ptb-xl"
+  processed_dir: "data/processed"
+  metadata_dir: "data/metadata"
+  splits_dir: "data/splits"
+  sampling_rate: 100
+  duration_seconds: 10
+  num_leads: 12
+  leads: ["I", "II", "III", "AVR", "AVL", "AVF", "V1", "V2", "V3", "V4", "V5", "V6"]
+  # Official PTB-XL patient-stratified folds (10 folds total)
+  train_folds: [1, 2, 3, 4, 5, 6, 7, 8]
+  val_folds: [9]
+  test_folds: [10]
+  # Label granularities: superclass (5), subclass (23), all (71), diagnostic (44), rhythm (12), form (19)
+  label_task: "superclass"
+  superclass_labels: ["NORM", "MI", "STTC", "CD", "HYP"]
+  min_likelihood: 0.0
+
+preprocessing:
+  profile: "diagnostic_standard"
+  target_sampling_rate: 100
+  target_length: 1000
+  baseline_wander:
+    enabled: true
+    method: "highpass_butter"  # highpass_butter | median | none
+    cutoff_hz: 0.5
+    order: 3
+  bandpass:
+    enabled: true
+    low_hz: 0.5
+    high_hz: 40.0
+    order: 4
+  notch:
+    enabled: true
+    freq_hz: 50.0  # PTB-XL recorded in Europe (50 Hz mains)
+    quality_factor: 30.0
+  normalization:
+    method: "per_lead_zscore"  # per_lead_zscore | global_zscore | robust_iqr | clip_zscore | none
+    eps: 1.0e-6
+    clip_std: 10.0
+  quality:
+    flatline_std_threshold: 1.0e-4
+    high_amp_threshold_mv: 10.0
+    max_missing_fraction: 0.05
+    min_snr_db: -5.0
+
+training:
+  batch_size: 128
+  num_workers: 0
+  epochs: 20
+  patience: 6
+  optimizer: "adamw"
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+  scheduler: "cosine_warmup"
+  warmup_epochs: 2
+  grad_clip_norm: 1.0
+  loss: "bce_with_logits"  # bce_with_logits | weighted_bce | focal
+  focal_gamma: 2.0
+  label_smoothing: 0.0
+  mixed_precision: false  # auto-enabled only on CUDA
+  augmentation:
+    enabled: true
+    gaussian_noise_std: 0.02
+    amplitude_scale_range: [0.9, 1.1]
+    max_shift_samples: 20
+    time_mask_prob: 0.2
+    time_mask_max_len: 50
+    lead_dropout_prob: 0.05
+
+evaluation:
+  bootstrap_iterations: 500
+  confidence_level: 0.95
+  ece_bins: 15
+  threshold_search_metric: "f1"
+
+uncertainty:
+  mc_dropout_samples: 15
+  temperature_scaling: true
+  ood_mahalanobis: true
+  min_signal_quality: 0.45
+  max_epistemic_std: 0.18
+  min_max_prob_for_certain: 0.50
+
+models:
+  # Capacity proportionally tuned for fair benchmarking & regularization on CPU / 3,600 PTB-XL subset
+  resnet1d:
+    base_channels: 32
+    blocks: [2, 2, 2, 2]
+    dropout: 0.25
+  inceptiontime:
+    filters: 16
+    depth: 6
+    bottleneck: 16
+    kernel_sizes: [7, 15, 31]
+    stem_stride: 2
+    dropout: 0.25
+  efficientnet1d:
+    width_mult: 0.75
+    dropout: 0.25
+  cnn_bilstm:
+    cnn_channels: [24, 48, 96]
+    lstm_hidden: 64
+    lstm_layers: 2
+    dropout: 0.25
+  ecg_transformer:
+    patch_size: 20
+    d_model: 96
+    nhead: 4
+    num_layers: 3
+    dim_feedforward: 192
+    dropout: 0.2
+  hybrid_cnn_transformer:
+    cnn_channels: [24, 48, 96]
+    d_model: 96
+    nhead: 4
+    num_layers: 2
+    dim_feedforward: 192
+    dropout: 0.25
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  max_upload_mb: 10
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://127.0.0.1:5173"
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"
+  database_url: "sqlite:///./cardioai.db"

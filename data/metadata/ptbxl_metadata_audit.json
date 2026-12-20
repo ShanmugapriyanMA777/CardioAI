@@ -1,0 +1,336 @@
+{
+  "dataset": "PTB-XL",
+  "version": "1.0.3",
+  "total_recordings": 21799,
+  "unique_patients": 18869,
+  "num_strat_folds": 10,
+  "patients_in_multiple_folds": 0,
+  "patient_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "duplicates": {
+    "filename_lr": 0,
+    "filename_hr": 0,
+    "same_patient_same_timestamp_rows": 2
+  },
+  "demographics": {
+    "age_valid_count": 21506,
+    "age_mean": 59.54,
+    "age_std": 16.76,
+    "age_median": 61.0,
+    "age_min": 2.0,
+    "age_max": 89.0,
+    "age_deidentified_ge90_count": 293,
+    "sex_counts": {
+      "male_0": 11354,
+      "female_1": 10445
+    }
+  },
+  "missing_values": {
+    "height": {
+      "count": 14825,
+      "pct": 68.01
+    },
+    "weight": {
+      "count": 12378,
+      "pct": 56.78
+    },
+    "nurse": {
+      "count": 1473,
+      "pct": 6.76
+    },
+    "site": {
+      "count": 17,
+      "pct": 0.08
+    },
+    "heart_axis": {
+      "count": 8468,
+      "pct": 38.85
+    },
+    "infarction_stadium1": {
+      "count": 16187,
+      "pct": 74.26
+    },
+    "infarction_stadium2": {
+      "count": 21696,
+      "pct": 99.53
+    },
+    "validated_by": {
+      "count": 9378,
+      "pct": 43.02
+    },
+    "baseline_drift": {
+      "count": 20201,
+      "pct": 92.67
+    },
+    "static_noise": {
+      "count": 18539,
+      "pct": 85.05
+    },
+    "burst_noise": {
+      "count": 21186,
+      "pct": 97.19
+    },
+    "electrodes_problems": {
+      "count": 21769,
+      "pct": 99.86
+    },
+    "extra_beats": {
+      "count": 19850,
+      "pct": 91.06
+    },
+    "pacemaker": {
+      "count": 21508,
+      "pct": 98.67
+    }
+  },
+  "quality_annotations": {
+    "baseline_drift": 1598,
+    "static_noise": 3260,
+    "burst_noise": 613,
+    "electrodes_problems": 30,
+    "extra_beats": 1949,
+    "pacemaker": 291
+  },
+  "superclass": {
+    "classes": [
+      "NORM",
+      "MI",
+      "STTC",
+      "CD",
+      "HYP"
+    ],
+    "records_with_superclass": 21388,
+    "records_without_superclass": 411,
+    "counts": {
+      "NORM": 9514,
+      "MI": 5469,
+      "STTC": 5235,
+      "CD": 4898,
+      "HYP": 2649
+    },
+    "prevalence_pct": {
+      "NORM": 43.64,
+      "MI": 25.09,
+      "STTC": 24.01,
+      "CD": 22.47,
+      "HYP": 12.15
+    },
+    "neg_to_pos_ratio": {
+      "NORM": 1.29,
+      "MI": 2.99,
+      "STTC": 3.16,
+      "CD": 3.45,
+      "HYP": 7.23
+    },
+    "num_labels_per_record": {
+      "0": 411,
+      "1": 16244,
+      "2": 4068,
+      "3": 919,
+      "4": 157
+    },
+    "co_occurrence_matrix": [
+      [
+        9514,
+        1,
+        33,
+        415,
+        5
+      ],
+      [
+        1,
+        5469,
+        1339,
+        1794,
+        818
+      ],
+      [
+        33,
+        1339,
+        5235,
+        1066,
+        1509
+      ],
+      [
+        415,
+        1794,
+        1066,
+        4898,
+        787
+      ],
+      [
+        5,
+        818,
+        1509,
+        787,
+        2649
+      ]
+    ]
+  },
+  "subclass": {
+    "num_classes": 23,
+    "records_with_subclass": 21388,
+    "counts": {
+      "NORM": 9514,
+      "IMI": 3271,
+      "AMI": 3078,
+      "STTC": 2239,
+      "LVH": 2132,
+      "LAFB/LPFB": 1797,
+      "ISC_": 1272,
+      "IRBBB": 1118,
+      "ISCA": 941,
+      "_AVB": 823,
+      "IVCD": 787,
+      "NST_": 767,
+      "CRBBB": 541,
+      "CLBBB": 536,
+      "LAO/LAE": 426,
+      "ISCI": 397,
+      "LMI": 201,
+      "RVH": 126,
+      "RAO/RAE": 99,
+      "WPW": 79,
+      "ILBBB": 77,
+      "SEHYP": 29,
+      "PMI": 17
+    }
+  },
+  "rhythm": {
+    "num_classes": 12,
+    "records_with_rhythm": 21030,
+    "counts": {
+      "SR": 16748,
+      "AFIB": 1514,
+      "STACH": 826,
+      "SARRH": 772,
+      "SBRAD": 637,
+      "PACE": 294,
+      "SVARR": 157,
+      "BIGU": 82,
+      "AFLT": 73,
+      "SVTAC": 27,
+      "PSVT": 24,
+      "TRIGU": 20
+    }
+  },
+  "official_folds": {
+    "1": {
+      "records": 2175,
+      "patients": 1878,
+      "superclass_counts": {
+        "NORM": 940,
+        "MI": 549,
+        "STTC": 526,
+        "CD": 481,
+        "HYP": 263
+      }
+    },
+    "2": {
+      "records": 2181,
+      "patients": 1849,
+      "superclass_counts": {
+        "NORM": 967,
+        "MI": 538,
+        "STTC": 524,
+        "CD": 485,
+        "HYP": 264
+      }
+    },
+    "3": {
+      "records": 2192,
+      "patients": 1887,
+      "superclass_counts": {
+        "NORM": 991,
+        "MI": 528,
+        "STTC": 515,
+        "CD": 487,
+        "HYP": 264
+      }
+    },
+    "4": {
+      "records": 2174,
+      "patients": 1883,
+      "superclass_counts": {
+        "NORM": 927,
+        "MI": 551,
+        "STTC": 527,
+        "CD": 494,
+        "HYP": 261
+      }
+    },
+    "5": {
+      "records": 2174,
+      "patients": 1890,
+      "superclass_counts": {
+        "NORM": 939,
+        "MI": 563,
+        "STTC": 532,
+        "CD": 496,
+        "HYP": 265
+      }
+    },
+    "6": {
+      "records": 2173,
+      "patients": 1884,
+      "superclass_counts": {
+        "NORM": 930,
+        "MI": 562,
+        "STTC": 528,
+        "CD": 494,
+        "HYP": 270
+      }
+    },
+    "7": {
+      "records": 2176,
+      "patients": 1871,
+      "superclass_counts": {
+        "NORM": 970,
+        "MI": 550,
+        "STTC": 520,
+        "CD": 478,
+        "HYP": 264
+      }
+    },
+    "8": {
+      "records": 2173,
+      "patients": 1881,
+      "superclass_counts": {
+        "NORM": 932,
+        "MI": 538,
+        "STTC": 514,
+        "CD": 492,
+        "HYP": 268
+      }
+    },
+    "9": {
+      "records": 2183,
+      "patients": 1942,
+      "superclass_counts": {
+        "NORM": 955,
+        "MI": 540,
+        "STTC": 528,
+        "CD": 495,
+        "HYP": 268
+      }
+    },
+    "10": {
+      "records": 2198,
+      "patients": 1904,
+      "superclass_counts": {
+        "NORM": 963,
+        "MI": 550,
+        "STTC": 521,
+        "CD": 496,
+        "HYP": 262
+      }
+    }
+  },
+  "scp_statement_count": 71,
+  "diagnostic_scp_count": 44,
+  "rhythm_scp_count": 12,
+  "form_scp_count": 19
+}

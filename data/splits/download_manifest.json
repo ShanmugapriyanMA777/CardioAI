@@ -1,0 +1,44 @@
+{
+  "mode": "patient_stratified_subset",
+  "seed": 42,
+  "total_selected": 3600,
+  "total_full_ptbxl": 21799,
+  "splits": {
+    "train": {
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "records": 2400,
+      "patients": 2094
+    },
+    "val": {
+      "folds": [
+        9
+      ],
+      "records": 600,
+      "patients": 540
+    },
+    "test": {
+      "folds": [
+        10
+      ],
+      "records": 600,
+      "patients": 515
+    }
+  },
+  "patient_leakage_verified": true,
+  "download_results": {
+    "records100_ok": 3600,
+    "records100_failed": 0,
+    "records100_elapsed_sec": 358.9,
+    "records500_sample_ok": 12,
+    "records500_sample_failed": 0
+  }
+}

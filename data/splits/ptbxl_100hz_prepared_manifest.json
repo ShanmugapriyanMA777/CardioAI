@@ -1,0 +1,100 @@
+{
+  "dataset": "PTB-XL v1.0.3",
+  "prefix": "ptbxl_100hz",
+  "task": "superclass",
+  "classes": [
+    "NORM",
+    "MI",
+    "STTC",
+    "CD",
+    "HYP"
+  ],
+  "preprocessing": {
+    "profile": "diagnostic_standard",
+    "target_sampling_rate": 100,
+    "target_length": 1000,
+    "baseline_method": "highpass_butter",
+    "baseline_cutoff_hz": 0.5,
+    "bandpass_enabled": true,
+    "bandpass_low_hz": 0.5,
+    "bandpass_high_hz": 40.0,
+    "bandpass_order": 4,
+    "notch_enabled": true,
+    "notch_freq_hz": 50.0,
+    "notch_q": 30.0,
+    "normalization": "clip_zscore",
+    "clip_std": 10.0
+  },
+  "patient_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "patient_leakage_verified": true,
+  "total_prepared_records": 3600,
+  "total_corrupted_skipped": 0,
+  "splits": {
+    "train": {
+      "split": "train",
+      "records": 2400,
+      "patients": 2094,
+      "corrupted_skipped": 0,
+      "sqi_mean": 0.966,
+      "sqi_std": 0.058,
+      "sqi_min": 0.621,
+      "status_counts": {
+        "GOOD": 2334,
+        "ACCEPTABLE": 66
+      },
+      "class_counts": {
+        "NORM": 1053,
+        "MI": 616,
+        "STTC": 583,
+        "CD": 555,
+        "HYP": 273
+      }
+    },
+    "val": {
+      "split": "val",
+      "records": 600,
+      "patients": 540,
+      "corrupted_skipped": 0,
+      "sqi_mean": 0.959,
+      "sqi_std": 0.057,
+      "sqi_min": 0.675,
+      "status_counts": {
+        "GOOD": 582,
+        "ACCEPTABLE": 18
+      },
+      "class_counts": {
+        "NORM": 267,
+        "MI": 138,
+        "STTC": 152,
+        "CD": 134,
+        "HYP": 73
+      }
+    },
+    "test": {
+      "split": "test",
+      "records": 600,
+      "patients": 515,
+      "corrupted_skipped": 0,
+      "sqi_mean": 0.953,
+      "sqi_std": 0.064,
+      "sqi_min": 0.571,
+      "status_counts": {
+        "GOOD": 582,
+        "ACCEPTABLE": 17,
+        "POOR": 1
+      },
+      "class_counts": {
+        "NORM": 273,
+        "MI": 139,
+        "STTC": 142,
+        "CD": 141,
+        "HYP": 64
+      }
+    }
+  },
+  "corrupted_records": []
+}
